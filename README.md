@@ -1,10 +1,20 @@
-
 # **CyberCaixa — Gerenciador de Gastos**
 
 Aplicação **full-stack** para gerenciamento de finanças pessoais com UI moderna e temática *cyberpunk*.  
 Permite controlar despesas, definir orçamentos e visualizar hábitos de consumo de forma prática.
 
 ---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    UI["React / Vite"] --> API["FastAPI"]
+    API --> ORM["SQLModel"]
+    ORM --> DB[("PostgreSQL")]
+```
+
+O backend organiza rotas, modelos, schemas e utilitários. O frontend fornece a interface de consulta e gerenciamento financeiro.
 
 ## 🚀 Funcionalidades
 
@@ -68,13 +78,7 @@ source venv/bin/activate  # Linux/macOS
 pip install -r requirements.txt
 ```
 
-Criar arquivo `.env`:
-```env
-DATABASE_URL="postgresql://user:password@host:port/dbname"
-SECRET_KEY="seu_segredo"
-ALGORITHM="HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES=300
-```
+Copie `backend/.env.example` para `backend/.env` e configure um banco de desenvolvimento e um segredo aleatório exclusivos. Nunca use credenciais de produção em exemplos, testes ou commits.
 
 Criar tabelas:
 ```bash
@@ -119,3 +123,12 @@ npm run dev
 | GET | /budget/categories | Listagem simples de categorias |
 
 ---
+
+## Próximas melhorias
+
+- [ ] Migrações de banco versionadas.
+- [ ] Testes automatizados de regras de negócio e API.
+- [ ] Docker Compose para ambiente local reproduzível.
+- [ ] Pipeline de integração contínua.
+
+O projeto está em evolução; os itens acima ainda não são apresentados como funcionalidades concluídas.

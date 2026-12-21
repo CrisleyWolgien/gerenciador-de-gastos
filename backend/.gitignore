@@ -16,6 +16,7 @@ __pycache__/
 # Arquivos de ambiente
 .env
 .env.*
+!.env.example
 
 # Banco de dados local (se usar SQLite)
 *.sqlite3
